@@ -1,0 +1,57 @@
+:root {
+  --ford-green: #1aa53a; 
+}
+
+body {
+  padding-top: 56px;
+}
+
+.offcanvas-backdrop.show {
+  background-color: rgba(21, 197, 156, 0.55); 
+}
+
+.offcanvas-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-top: 18px;
+  border-bottom: none;
+}
+
+.menu-logo {
+  max-width: 120px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  text-decoration: none;
+}
+
+.nav-link{
+   font-weight: 500;
+   color: var(--ford-green);
+}
+
+.nav-link.active {
+   font-weight: 600;
+   color: var(--ford-green);
+}
+
+.custom-toggler:focus {
+  outline: none;
+  box-shadow: none;
+  border: none;
+}
+
+.custom-toggler .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='%230f7f65' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+.offcanvas-body {
+  padding-top: 6px;
+}
+
+.btn-close {
+  filter: invert(0.05); 
+}

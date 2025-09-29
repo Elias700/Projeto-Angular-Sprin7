@@ -1,0 +1,34 @@
+<div class="login-container">
+
+  <div class="login-left">
+    <img src="/ranger.png" alt="Ford Ranger" />
+  </div>
+
+  <div class="login-right">
+    <div class="login-box">
+      <div class="login-logo">
+        <img src="/ford.png" alt="Ford Logo" />
+      </div>
+
+      <form (ngSubmit)="login()" class="login-form">
+        <h2 class="login-title">Boas-Vindas</h2>
+
+        <div class="mb-3">
+          <label class="form-label">Nome</label>
+          <input type="text" [(ngModel)]="nome" name="nome" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Senha</label>
+          <input type="password" [(ngModel)]="senha" name="senha" class="form-control" />
+        </div>
+
+        <button class="btn btn-login w-100" type="submit">Entrar</button>
+      </form>
+
+      <div class="copyright mt-3">
+        <p>&copy; Ford 2025 todos direitos reservados</p>
+      </div>
+    </div>
+  </div>
+</div>

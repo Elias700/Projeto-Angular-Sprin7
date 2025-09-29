@@ -1,0 +1,31 @@
+<nav class="navbar bg-body-tertiary fixed-top">
+  <div class="container-fluid">
+    
+    <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="offcanvas"
+            data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar"
+            aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+      <div class="offcanvas-header flex-column align-items-center">
+        <img src="/ford.png" alt="Ford Logo" class="menu-logo mb-2" />
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+
+      <div class="offcanvas-body">
+        <ul class="navbar-nav justify-content-start flex-column">
+         <li class="nav-item">
+           <a class="nav-link" routerLink="/home" routerLinkActive="active">Home</a>
+           </li>
+           <li class="nav-item">
+           <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+           </li>
+           <li class="nav-item">
+           <a class="nav-link" routerLink="/login" routerLinkActive="active">Login</a>
+           </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>

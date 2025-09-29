@@ -1,0 +1,92 @@
+<app-menu></app-menu>
+
+<div class="dashboard-wrap">
+  <h2 class="text-primary text-center my-4">Dashboard Ford</h2>
+
+
+  <div class="cards-row">
+    <div class="card">
+      <div class="card-header">Veículo</div>
+      <div class="card-body">
+        <form [formGroup]="selectCarForms">
+          <select class="form-select my-2" formControlName="carId">
+            <option value="" selected>Selecione um veículo</option>
+            <option *ngIf="vehicles.length === 0" disabled>Nenhum veículo disponível</option>
+            <option *ngFor="let vehicle of vehicles" [value]="vehicle.id">
+              {{ vehicle.vehicle }}
+            </option>
+          </select>
+        </form>
+      </div>
+    </div>
+
+    
+    <div class="card">
+      <div class="card-header">Total de Vendas</div>
+      <div class="card-body">
+        <h5 class="card-title" *ngIf="selectedVehicle; else zeroSales">{{ selectedVehicle!.volumetotal }}</h5>
+        <ng-template #zeroSales><h5 class="card-title">000</h5></ng-template>
+        <p class="card-text text-primary">Unid.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">Veículos Conectados</div>
+      <div class="card-body">
+        <h5 class="card-title" *ngIf="selectedVehicle; else zeroConnected">{{ selectedVehicle!.connected }}</h5>
+        <ng-template #zeroConnected><h5 class="card-title">000</h5></ng-template>
+        <p class="card-text text-primary">Unid.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">Software Atualizado</div>
+      <div class="card-body">
+        <h5 class="card-title" *ngIf="selectedVehicle; else zeroSoftware">{{ selectedVehicle!.softwareUpdates }}</h5>
+        <ng-template #zeroSoftware><h5 class="card-title">000</h5></ng-template>
+        <p class="card-text text-primary">Unid.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container my-4 text-center">
+    <img *ngIf="selectedVehicle"
+         class="vehicle-image img-fluid d-block mx-auto"
+         [src]="selectedVehicle!.img"
+         [alt]="selectedVehicle!.vehicle" />
+  </div>
+</div>
+
+<div class="custom-table-wrapper">
+  <div class="container-fluid px-3">
+    <table class="table table-bordered custom-table mb-0">
+      <thead>
+        <tr>
+          <th>Código - Vin</th>
+          <th>Odômetro</th>
+          <th>Nível de Combustível</th>
+          <th>Status</th>
+          <th>Lat</th>
+          <th>Long</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th style="min-width: 220px;">
+            <form [formGroup]="vinForm" class="m-0">
+              <input class="form-control border border-primary"
+                     type="text"
+                     formControlName="vin"
+                     placeholder="Digite o VIN e aguarde..." />
+            </form>
+          </th>
+          <th>{{ carVin?.odometro ?? '---' }}</th>
+          <th>{{ carVin?.nivelCombustivel ?? '---' }}</th>
+          <th>{{ carVin?.status ?? '---' }}</th>
+          <th>{{ carVin?.lat ?? '---' }}</th>
+          <th>{{ carVin?.long ?? '---' }}</th>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

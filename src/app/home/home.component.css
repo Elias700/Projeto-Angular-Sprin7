@@ -1,0 +1,42 @@
+/* ocupa toda a altura disponível (considerando nav fixa) */
+.home-wrap {
+  padding-top: 56px; /* ajuste conforme altura do menu */
+}
+
+/* imagem de fundo da Ranger */
+.imagem {
+  height: calc(100vh - 56px);
+  background-image: url('/ranger.png');
+  background-repeat: no-repeat;
+  background-position: center center; /* ✅ centraliza */
+  background-size: 60%; /* controla o tamanho */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* cartão translúcido (efeito glass) */
+.glass-card {
+  width: 380px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0,0,0,0.1);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  padding: 32px;
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+  text-align: center;
+}
+
+/* título e subtítulo */
+.glass-card .title {
+  color: #000;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.glass-card .subtitle {
+  color: #175b7a;
+  font-size: 1.1rem;
+  margin: 0;
+}
